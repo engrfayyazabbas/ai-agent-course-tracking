@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Log — Production-Grade AI Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="eyebrow">Temper chart // phases 00–09 + capstone</p>
+    <h1 class="title">Build Log <span class="dim">— Production-Grade AI Automation</span></h1>
+    <p class="subtitle">Progress tracker and free resources for turning the five pilot automations into systems a business can actually depend on. Checkmarks are saved automatically.</p>
+
+    <div class="temper-wrap">
+      <div class="temper-strip" id="temper-strip"></div>
+      <div class="temper-caption">
+        <span id="overall-frac">Loading…</span>
+        <span>pale → tempered, as phases complete</span>
+      </div>
+    </div>
+
+    <div class="pacing">
+      <b>No fixed timeline.</b> Phases 00–04 build directly on skills you already have and are learnable in a few weeks of consistent work. Phases 05–07 are less about new syntax and more about judgment earned by shipping things and watching them fail — that's worth doing across 2–3 real projects, not rushing to "finish" in the abstract. It's normal, and fine, to start real client work once you're solidly through Phase 04–05, and keep deepening 06–09 alongside actual projects.
+    </div>
+  </header>
+
+  <main>
+    <div id="loading">loading progress…</div>
+    <div id="phases"></div>
+  </main>
+
+  <footer>
+    <p>Progress is saved automatically in your browser's localStorage for GitHub Pages. You can also export or import your progress backup anytime.</p>
+    <div class="footer-actions">
+      <button id="export-btn" class="footer-btn" type="button">Export Progress</button>
+      <button id="import-btn" class="footer-btn" type="button">Import Progress</button>
+      <input type="file" id="import-file" accept=".json" style="display:none;" />
+      <button id="reset-btn" type="button">Reset all progress</button>
+    </div>
+  </footer>
+</div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
