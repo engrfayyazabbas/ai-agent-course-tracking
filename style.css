@@ -1,13 +1,13 @@
 :root {
-  --bg: #141311;
-  --bg-2: #1a1815;
-  --panel: #1E1B18;
-  --panel-2: #242019;
-  --border: #37322B;
-  --border-soft: #2A2621;
-  --text: #EDE4D3;
-  --text-dim: #AFA48E;
-  --text-faint: #726A5B;
+  --bg: #100E0C;
+  --bg-2: #1B1813;
+  --panel: #211D18;
+  --panel-2: #2A251E;
+  --border: #4A4337;
+  --border-soft: #3A342B;
+  --text: #FFFFFF;
+  --text-dim: #DCD3BF;
+  --text-faint: #A59A82;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
 }
@@ -75,10 +75,11 @@ h1.title {
 }
 
 p.subtitle {
-  font-size: 15px;
+  font-size: 15.5px;
+  font-weight: 500;
   color: var(--text-dim);
   max-width: 56ch;
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0 0 26px;
 }
 
@@ -134,11 +135,12 @@ p.subtitle {
   margin-top: 26px;
   padding: 16px 18px;
   background: var(--panel);
-  border: 1px solid var(--border-soft);
-  border-left: 3px solid #C97D3A;
+  border: 1px solid var(--border);
+  border-left: 3px solid #E0923F;
   border-radius: 2px;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.65;
   color: var(--text-dim);
 }
 
@@ -202,9 +204,10 @@ h2.phase-title {
 }
 
 p.phase-blurb {
-  font-size: 13.5px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--text-dim);
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 0;
   max-width: 60ch;
 }
@@ -331,9 +334,10 @@ section.phase.collapsed .phase-body {
 }
 
 p.item-note {
-  font-size: 13px;
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--text-dim);
-  line-height: 1.55;
+  line-height: 1.6;
   margin: 6px 0 12px 30px;
   max-width: 58ch;
 }
