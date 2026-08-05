@@ -14,7 +14,8 @@ const CURRICULUM = [
   {
     id: 'phase0',
     number: '00',
-    color: '#F0DFA0',
+    color: '#F59E0B',
+    colorLight: '#D97706',
     title: 'Python Foundations for Production Code',
     blurb: "You already know OOP, NumPy/pandas, and basic SQL. This phase is what turns code that runs on your machine into code that runs unattended on someone else's.",
     items: [
@@ -60,7 +61,8 @@ const CURRICULUM = [
   {
     id: 'phase1',
     number: '01',
-    color: '#E8C468',
+    color: '#FBBF24',
+    colorLight: '#B45309',
     title: 'Production-Grade LLM & Agent Engineering',
     blurb: 'Structured outputs, agentic loops, evaluation sets, and knowing when the model is confidently wrong — the gap between a demo prompt and a system a business depends on.',
     items: [
@@ -111,7 +113,8 @@ const CURRICULUM = [
   {
     id: 'phase2',
     number: '02',
-    color: '#DDA83F',
+    color: '#FB923C',
+    colorLight: '#C2410C',
     title: 'Backend Architecture Beyond No-Code',
     blurb: 'No-code is great for gluing services together and demoing fast. Custom logic that needs real testing usually needs actual code — and a way to split responsibility between the two.',
     items: [
@@ -146,7 +149,8 @@ const CURRICULUM = [
   {
     id: 'phase3',
     number: '03',
-    color: '#C97D3A',
+    color: '#F87171',
+    colorLight: '#DC2626',
     title: 'Real Data Layer',
     blurb: 'Google Sheets is fine for a pilot. Concurrent access, history, and relationships between orders, customers, and inventory need an actual database.',
     items: [
@@ -183,7 +187,8 @@ const CURRICULUM = [
   {
     id: 'phase4',
     number: '04',
-    color: '#A65A4A',
+    color: '#F472B6',
+    colorLight: '#BE185D',
     title: 'Integrations, Done Reliably',
     blurb: "Real-world emails are messy, PDFs are sometimes scanned, and every shop already has its own CSV exports and QuickBooks quirks. Read what's there — don't replace it.",
     items: [
@@ -225,7 +230,8 @@ const CURRICULUM = [
   {
     id: 'phase5',
     number: '05',
-    color: '#8B4A6B',
+    color: '#C084FC',
+    colorLight: '#7E22CE',
     title: 'Reliability & Observability',
     blurb: 'This is what actually separates a real system from a demo. Most people skip it entirely.',
     items: [
@@ -267,7 +273,8 @@ const CURRICULUM = [
   {
     id: 'phase6',
     number: '06',
-    color: '#5D4A8A',
+    color: '#818CF8',
+    colorLight: '#4338CA',
     title: 'Security & Data Handling',
     blurb: 'Especially relevant once you’re handling EU client data and touching client inboxes and systems directly.',
     items: [
@@ -308,7 +315,8 @@ const CURRICULUM = [
   {
     id: 'phase7',
     number: '07',
-    color: '#3E5C8A',
+    color: '#60A5FA',
+    colorLight: '#1D4ED8',
     title: 'Deployment & Infrastructure',
     blurb: 'Reproducible deployments, a dev/prod split, and someone finding out about downtime before the client does.',
     items: [
@@ -353,7 +361,8 @@ const CURRICULUM = [
   {
     id: 'phase8',
     number: '08',
-    color: '#5C86A0',
+    color: '#2DD4BF',
+    colorLight: '#0F766E',
     title: 'RAG / Knowledge Systems',
     blurb: 'Situational — most of the five pilot automations don’t need this. Build it when a client actually has a catalog, spec library, or quote archive worth searching.',
     items: [
@@ -378,7 +387,8 @@ const CURRICULUM = [
   {
     id: 'phase9',
     number: '09',
-    color: '#8B9199',
+    color: '#94A3B8',
+    colorLight: '#475569',
     title: 'Client Delivery Practices',
     blurb: 'This is what makes it a system for a client, rather than code you wrote.',
     items: [
@@ -400,7 +410,8 @@ const CURRICULUM = [
   {
     id: 'capstone',
     number: 'CS',
-    color: '#D9A441',
+    color: '#F59E0B',
+    colorLight: '#D97706',
     capstone: true,
     title: 'Capstone — Rebuild One Pilot at Production Grade',
     blurb: 'RFQ intake is the strongest candidate. Not because it’s flashier than the demo version, but because it’s the one you could point to and say "this has been running reliably for a real business."',
@@ -416,7 +427,68 @@ const CURRICULUM = [
 ];
 
 const STORAGE_KEY = 'build-log-progress-v1';
+const THEME_KEY = 'build-log-theme-preference';
+
 let state = {};
+
+/* ---- Theme Handling ---- */
+function getSystemTheme() {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function getStoredTheme() {
+  return localStorage.getItem(THEME_KEY) || 'system';
+}
+
+function getPhaseColor(phase) {
+  const effectiveTheme = document.documentElement.getAttribute('data-effective-theme') || getSystemTheme();
+  return effectiveTheme === 'light' ? (phase.colorLight || phase.color) : phase.color;
+}
+
+function applyTheme(theme) {
+  const effectiveTheme = theme === 'system' ? getSystemTheme() : theme;
+  if (theme === 'system') {
+    document.documentElement.removeAttribute('data-theme');
+  } else {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+  document.documentElement.setAttribute('data-effective-theme', effectiveTheme);
+
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    const isSelected = btn.dataset.themeVal === theme;
+    btn.classList.toggle('active', isSelected);
+    btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+  });
+
+  const phasesEl = document.getElementById('phases');
+  if (phasesEl && phasesEl.children.length > 0) {
+    renderPhases();
+    renderTemperStrip();
+  }
+}
+
+function initThemeSwitcher() {
+  const currentTheme = getStoredTheme();
+  applyTheme(currentTheme);
+
+  const switcher = document.getElementById('theme-switcher');
+  if (switcher) {
+    switcher.addEventListener('click', (e) => {
+      const btn = e.target.closest('.theme-btn');
+      if (btn && btn.dataset.themeVal) {
+        const selectedTheme = btn.dataset.themeVal;
+        localStorage.setItem(THEME_KEY, selectedTheme);
+        applyTheme(selectedTheme);
+      }
+    });
+  }
+
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+    if (getStoredTheme() === 'system') {
+      applyTheme('system');
+    }
+  });
+}
 
 function allItems() {
   return CURRICULUM.flatMap(p => p.items.map(it => ({ ...it, phaseId: p.id })));
@@ -437,11 +509,13 @@ function overallStats() {
 
 function renderTemperStrip() {
   const strip = document.getElementById('temper-strip');
+  if (!strip) return;
   strip.innerHTML = CURRICULUM.map(phase => {
     const { total, done } = phaseStats(phase);
     const frac = total ? done / total : 0;
-    const alpha = 0.14 + 0.86 * frac;
-    const rgb = hexToRgb(phase.color);
+    const alpha = 0.18 + 0.82 * frac;
+    const color = getPhaseColor(phase);
+    const rgb = hexToRgb(color);
     const bg = `rgba(${rgb.r},${rgb.g},${rgb.b},${alpha})`;
     const glow = `rgba(${rgb.r},${rgb.g},${rgb.b},0.55)`;
     const label = `${phase.capstone ? 'Capstone' : 'Phase ' + phase.number} — ${phase.title} (${done}/${total})`;
@@ -460,7 +534,10 @@ function renderTemperStrip() {
 
   const { total, done } = overallStats();
   const pct = total ? Math.round(100 * done / total) : 0;
-  document.getElementById('overall-frac').textContent = `${done} / ${total} items — ${pct}% tempered`;
+  const fracEl = document.getElementById('overall-frac');
+  if (fracEl) {
+    fracEl.textContent = `${done} / ${total} items — ${pct}% tempered`;
+  }
 }
 
 function hexToRgb(hex) {
@@ -502,6 +579,7 @@ function phaseBlock(phase) {
   const { total, done } = phaseStats(phase);
   const full = total > 0 && done === total;
   const numLabel = phase.capstone ? 'CS' : phase.number;
+  const color = getPhaseColor(phase);
   const inner = `
     <div class="phase-head" data-toggle="${phase.id}">
       <span class="phase-num">${numLabel}</span>
@@ -519,15 +597,18 @@ function phaseBlock(phase) {
     </div>`;
 
   if (phase.capstone) {
-    return `<section class="phase capstone" id="${phase.id}" style="--accent:${phase.color}">
+    return `<section class="phase capstone" id="${phase.id}" style="--accent:${color}">
       <div class="capstone-inner">${inner}</div>
     </section>`;
   }
-  return `<section class="phase" id="${phase.id}" style="--accent:${phase.color}">${inner}</section>`;
+  return `<section class="phase" id="${phase.id}" style="--accent:${color}">${inner}</section>`;
 }
 
 function renderPhases() {
-  document.getElementById('phases').innerHTML = CURRICULUM.map(phaseBlock).join('');
+  const phasesContainer = document.getElementById('phases');
+  if (phasesContainer) {
+    phasesContainer.innerHTML = CURRICULUM.map(phaseBlock).join('');
+  }
 }
 
 function updatePhaseFrac(phaseId) {
@@ -573,7 +654,9 @@ function attachHandlers() {
     const head = e.target.closest('.phase-head');
     if (head && !e.target.closest('.item')) {
       const section = document.getElementById(head.dataset.toggle);
-      section.classList.toggle('collapsed');
+      if (section) {
+        section.classList.toggle('collapsed');
+      }
     }
   });
 
@@ -583,8 +666,10 @@ function attachHandlers() {
       state[id] = e.target.checked;
       const itemEl = e.target.closest('.item');
       itemEl.classList.toggle('done', e.target.checked);
-      const phaseId = itemEl.closest('.phase').id;
-      updatePhaseFrac(phaseId);
+      const phaseEl = itemEl.closest('.phase');
+      if (phaseEl) {
+        updatePhaseFrac(phaseEl.id);
+      }
       renderTemperStrip();
       persist();
     }
@@ -638,8 +723,10 @@ function attachHandlers() {
 }
 
 (async function init() {
+  initThemeSwitcher();
   await loadState();
-  document.getElementById('loading').style.display = 'none';
+  const loadingEl = document.getElementById('loading');
+  if (loadingEl) loadingEl.style.display = 'none';
   renderPhases();
   renderTemperStrip();
   attachHandlers();
